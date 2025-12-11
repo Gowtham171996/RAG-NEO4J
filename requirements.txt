@@ -1,0 +1,27 @@
+# requirements.txt
+
+# LangChain core and connectors
+langchain
+langchain-google-genai
+langchain-text-splitters
+langchain-experimental
+langchain-neo4j
+langchain-community
+langchain-ollama
+langchain-core
+langchain-classic
+
+# Graph Database
+neo4j
+
+# File Loading (unstructured is mentioned in the search results)
+unstructured[all-docs]
+pypdf
+instructor 
+pydantic
+
+# Environment management
+python-dotenv
+
+# Observability (Langfuse)
+langfuse

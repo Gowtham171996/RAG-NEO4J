@@ -1,0 +1,44 @@
+# --- Your Knowledge Graph System Instruction ---
+# This is the string you want to log.
+BUILD_GRAPH_PROMPT = """
+# Knowledge Graph Instructions for KISTOCK Dataloggers
+...
+## 4. Format & Compliance
+- **Tip**: You must generate the output in a **JSON format** containing two top-level keys: `"nodes"` and `"relationships"`.
+- **Strict Compliance**: Follow these instructions carefully. Do not include any explanation or commentary outside of the JSON structure.
+"""
+
+# The final instruction that LLMGraphTransformer uses to inject the content
+HUMAN_EXECUTION_TIP = (
+    "Tip: Make sure to answer in the correct format and do not include any explanations. "
+    "Use the given format to extract information from the following input: {input}"
+)
+
+# --- Configuration for Langfuse Logging ---
+PROMPT_NAME = "kistock-graph-extraction"
+PROMPT_VERSION = 1 
+
+
+# 1. Initialize Langfuse Client (assumes keys are in environment variables)
+langfuse = Langfuse() 
+
+# 2. Log the prompt by structuring it into the required messages format
+langfuse.update_prompt(
+    name=PROMPT_NAME,
+    prompt={
+        # The prompt is represented as a list of messages.
+        "messages": [
+            {
+                "role": "system",
+                "content": BUILD_GRAPH_PROMPT  # Your long system string is the system instruction
+            },
+            {
+                "role": "user",
+                "content": HUMAN_EXECUTION_TIP # The execution instruction that provides the text input
+            }
+        ]
+    },
+    version=PROMPT_VERSION,
+    # Set this to True to deploy this version for use in your pipeline
+    is_active=True 
+)

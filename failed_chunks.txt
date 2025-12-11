@@ -1,0 +1,251 @@
+================================================================================
+FAILURE IN CHUNK 1 (./data\DS_KT-20_EN_04-10-24.pdf)
+Content:
+KT 20
+Temperature datalogger
+• Fast data download (up to 1400 values/
+second)
+• Up to 8192 measurement points
+• 2 configurable setpoint alarms
+• Small dimensions
+• IP 56 housing
+DATA SHEET
+Resolution 0.5 °C
+Storage capacity 2048 or 8192 points
+Setpoint alarm 2 setpoint alarms
+Frequency of
+measurement
+From 1 min to 255 min (KT-20-G)
+From 1 s to 273 h (KT-20-L and KT-20-T)
+Operating temperature From -40 to +85 °C (KT-20-G and KT-20-L)
+From 0 to +125°C (KT-20-T)
+Storage temperature From -40 to +85 °C
+Battery life 5 years*
+Technical specifications Features of housing
+°C
+°F
+Dimensions Ø 17,35 x 5,89 mm
+Weight 3,3 g
+Material STAINLESS STEEL
+Protection IP 56
+PC communication Specific USB interface
+Environment Air and neutral gases
+*When used at a temperature higher than 50 °C, the battery life of datalogger is reduced.
+- on the basis of 1 measurement each minute at 20°C (KT-20-G)
+- on the basis of 1 measurement each 10 minutes at 20°C (KT-20-L/T)
+
+Dictionary:
+{'nodes': [{'id': 'KT 20', 'type': 'DATALOGGER', 'properties': {'model': 'KT 20'}}, {'id': 'Fast Data Download', 'type': 'FUNCTION', 'properties': {'name': 'Fast Data Download'}}, {'id': '8192 Measurement Points', 'type': 'SPECIFICATION', 'properties': {'name': '8192 Measurement Points', 'value': '8192'}}, {'id': 'Two Setpoint Alarms', 'type': 'SPECIFICATION', 'properties': {'name': 'Two Setpoint Alarms', 'value': '2'}}, {'id': 'IP 56 Housing', 'type': 'PROTECTION', 'properties': {'rating': 'IP 56'}}, {'id': 'Stainless Steel', 'type': 'MATERIAL', 'properties': {'material': 'STAINLESS STEEL'}}, {'id': '0.5 °C', 'type': 'SPECIFICATION', 'properties': {'name': 'Resolution', 'value': '0.5', 'unit': '°C'}}, {'id': '2048 Points', 'type': 'SPECIFICATION', 'properties': {'name': 'Storage Capacity', 'value': '2048'}}, {'id': '1 min to 255 min', 'type': 'SPECIFICATION', 'properties': {'name': 'Frequency of Measurement', 'value': '1 min to 255 min'}}, {'id': '0 to +125°C', 'type': 'SPECIFICATION', 'properties': {'name': 'Operating Temperature', 'value': '0 to +125°C'}}, {'id': 'Stainless Steel', 'type': 'MATERIAL', 'properties': {'material': 'STAINLESS STEEL'}}], 'relationships': [{'source': 'KT 20', 'target': 'Fast Data Download', 'type': 'USES_FUNCTION'}, {'source': 'KT 20', 'target': '8192 Measurement Points', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_ACCURACY'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_PROTECTION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_PROTECTION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_PROTECTION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_PROTECTION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_PROTECTION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_PROTECTION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_PROTECTION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'IP 56 Housing', 'type': 'HAS_PROTECTION'}, {'source': 'KT 20', 'target': 'Two Setpoint Alarms', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': '0.5 °C', 'type': 'MEASURES'}, {'source': 'KT 20', 'target': 'Storage Capacity', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'Frequency of Measurement', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'Operating Temperature', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'Storage Temperature', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'Battery life', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 20', 'target': 'Resolution', 'type': 'HAS_SPECIFICATION'}]}
+
+================================================================================
+FAILURE IN CHUNK 2 (./data\DS_KT-20_EN_04-10-24.pdf)
+Content:
+** All accuracies indicated in this document were stated in laboratory conditions and can be guaranteed for measurements carried out in the same conditions, or carried out with calibration compensation.
+Miniature datalogger for internal temperature, the KT-20 allows to record instantaneously the 
+measured values. The KILOG 2015 software enables to configure and download the dataloggers.
+Temperature transmitter
+Measuring range -40 to +85 °C (KT-20-G and KT-20-L)
+0 to +125 °C (KT-20-T)
+Accuracy**
+KT-20-G: ±1 °C (-30 °C≤T≤+70 °C)
+±1,3 °C (T<-30 °C and T>+70 °C)
+KT-20-L: ±0,5 °C (+10 °C≤T≤+65 °C)
+±1,3 °C (T<+10 °C and T>+65 °C)
+KT-20-T: ±0,5 °C (+20 °C≤T≤+75 °C)
+±1,3 °C (T<+20 °C and T>+75 °C)
+References
+Part number Storage capacity Measuring range
+KT-20-G 2048 From -40 to +85 °C
+KT-20-L 8192 From -40 to +85 °C
+KT-20-T 8192 From 0 to +125 °C
+Dimensions
+Recorder functions
+KT-20 can record measurements in real time. To do so, you 
+just have to select the launch type:
+• “immediate”
+
+Dictionary:
+{'nodes': [{'id': 'KT-20-G', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'KT-20-L', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'KT-20-T', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'Temperature Range', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'Accuracy', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'Temperature Range -40 to +85 °C', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'Accuracy ±1 °C', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'Temperature Range 0 to +125 °C', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'Accuracy ±1.3 °C', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'KILOG 2015', 'type': 'SOFTWARE', 'properties': {}}], 'relationships': [{'source': 'KT-20-G', 'target': 'Temperature Range -40 to +85 °C', 'type': 'MEASURES'}, {'source': 'KT-20-G', 'target': 'Accuracy ±1 °C', 'type': 'MEASURES'}, {'source': 'KT-20-G', 'target': 'KILOG 2015', 'type': 'COMPATIBLE_WITH'}, {'source': 'KT-20-L', 'target': 'Temperature Range -40 to +85 °C', 'type': 'MEASURES'}, {'source': 'KT-20-L', 'target': 'Accuracy ±1.3 °C', 'type': 'MEASURES'}, {'source': 'KT-20-L', 'target': 'KILOG 2015', 'type': 'COMPATIBLE_WITH'}, {'source': 'KT-20-T', 'target': 'Temperature Range 0 to +125 °C', 'type': 'MEASURES'}, {'source': 'KT-20-T', 'target': 'Accuracy ±1.3 °C', 'type': 'MEASURES'}, {'source': 'KT-20-T', 'target': 'KILOG 2015', 'type': 'COMPATIBLE_WITH'}]}
+
+================================================================================
+FAILURE IN CHUNK 3 (./data\DS_KT-20_EN_04-10-24.pdf)
+Content:
+• “immediate”
+• “delayed” (with predefined date and time)
+• “according alarm” : record is made when a measurement 
+exceeds the setpoint alarm (function available on KT-20-L 
+and KT-20-T models)
+The dataset will stop once the storage capacity is full.
+You can also choose the non-stop record (“loop” recording 
+option).
+
+Dictionary:
+{'nodes': [{'id': 'immediate', 'type': 'FUNCTION', 'properties': {}}, {'id': 'delayed', 'type': 'FUNCTION', 'properties': {}}, {'id': 'KT-20-L', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'KT-20-T', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'Alarm', 'type': 'FUNCTION', 'properties': {}}], 'relationships': [{'source': 'KT-20-L', 'target': 'Alarm', 'type': 'USES_SOFTWARE'}, {'source': 'KT-20-T', 'target': 'Alarm', 'type': 'USES_SOFTWARE'}, {'source': 'Alarm', 'target': 'record', 'type': 'SUPPORTS_FUNCTION'}]}
+
+================================================================================
+FAILURE IN CHUNK 4 (./data\DS_KT-20_EN_04-10-24.pdf)
+Content:
+FT_EN – KT 20 – 04/10/24 – Non-contractual document – We reserve the right to modify the characteristics of our products without prior notice.
+Kilog softwares
+Configuration and data processing software
+KILOG 2015 enables you to configure, save and process your data in a very simple way
+The USB interface and the driver software I-KIC1 are required to use with the KT-20.
+KILOG CFR software
+KILOG 2015 CFR software is the key tool for users who require traceability, in accordance with 21 CFR-Part11 standards.
+Security and integrity of data are guaranteed: it is not possible to modify or tamper with the data.
+The USB interface and the driver software I-KIC1 are required to use with the KT-20.
+Software only
+Configuration and data processing software KILOG 2015 type only. Compatible with all the Kistock devices
+The USB interface and the driver software I-KIC1 are required to use with the KT-20
+Ref. KILOG-3-N
+Interface only
+USB interface, supplied with a driver software for class 20 Kistock Ref. I-KIC1
+
+Dictionary:
+{'nodes': [{'id': 'FT_EN – KT 20 – 04/10/24', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'Kilog softwares', 'type': 'MANUFACTURER', 'properties': {}}, {'id': 'KILOG 2015', 'type': 'SOFTWARE', 'properties': {}}, {'id': 'I-KIC1', 'type': 'SOFTWARE', 'properties': {}}, {'id': 'KT-20', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'KILOG CFR software', 'type': 'SOFTWARE', 'properties': {}}, {'id': 'CFR 21 Part 11', 'type': 'STANDARD', 'properties': {}}], 'relationships': [{'source': 'FT_EN – KT 20 – 04/10/24', 'target': 'KILOG 2015', 'type': 'COMPATIBLE_WITH'}, {'source': 'KILOG 2015', 'target': 'I-KIC1', 'type': 'COMPATIBLE_WITH'}, {'source': 'FT_EN – KT 20 – 04/10/24', 'target': 'KT-20', 'type': 'USES_SENSOR'}, {'source': 'FT_EN – KT 20 – 04/10/24', 'target': 'KT-20', 'type': 'MEASURES'}, {'source': 'FT_EN – KT 20 – 04/10/24', 'target': 'KILOG CFR software', 'type': 'COMPLIES_WITH'}, {'source': 'KILOG CFR software', 'target': 'CFR 21 Part 11', 'type': 'COMPLIES_WITH'}]}
+
+================================================================================
+FAILURE IN CHUNK 5 (./data\DS_KT-20_EN_04-10-24.pdf)
+Content:
+Complete set: KILOG 2015 software + 2 USB interfaces
+Configuration and data processing software KILOG 2015 type
+Supplied with the I-KIC1 interface (KT-20) and a USB cable CK-50 type for Kistock
+Ref. KIC13-N
+Complete set: KILOG 2015 CFR software + 2 USB interfaces
+Configuration and data processing software KILOG 2015 CFR 21 type, in compliance with the CFR 21 part 11 standard
+Supplied with the I-KIC1 interface (KT-20) and a USB cable CK-50 type for Kistock
+Ref. KIC13-CFR-N
+Connection
+KT-20 Kistock
+KT-20 Kistock
+on its stand
+KT-20
+interface
+USB plug
+KT-20 Kistock
+connectors
++
+ =
+WARNING: Plug only one KT-20 at a time.
+Data download on the PC
+Place the KT-20 as shown
+beside, and connect the 
+USB to your PC.
+Be careful to insert the KT-20 with the 
+engraved side not visible.
+Calibration
+KISTOCK dataloggers can be supplied with calibration certificate as an option.
+Sauermann Industrie 
+ZA Bernard Moulinet - 24700 Montpon-Ménestérol - France
++33 (0)5 53 80 85 00  
+services@sauermanngroup.com
+sauermanngroup.com
+
+Dictionary:
+{'nodes': [{'id': 'KILOG 2015 software', 'type': 'SOFTWARE', 'properties': {}}, {'id': 'KILOG 2015 CFR software', 'type': 'SOFTWARE', 'properties': {}}, {'id': 'USB Interface', 'type': 'ACCESSORY', 'properties': {}}, {'id': 'KT-20', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'CK-50', 'type': 'ACCESSORY', 'properties': {}}, {'id': 'I-KIC1', 'type': 'ACCESSORY', 'properties': {}}, {'id': 'Sauermann Industrie', 'type': 'MANUFACTURER', 'properties': {}}, {'id': 'KISTOCK', 'type': 'MANUFACTURER', 'properties': {}}, {'id': 'CFR 21 part 11 standard', 'type': 'STANDARD', 'properties': {}}], 'relationships': [{'source': 'KILOG 2015 software', 'target': 'CFR 21 part 11 standard', 'type': 'COMPLIES_WITH'}, {'source': 'KILOG 2015 software', 'target': 'CFR 21 part 11 standard', 'type': 'COMPLIES_WITH'}, {'source': 'KILOG 2015 software', 'target': 'KISTOCK', 'type': 'MADE_BY'}, {'source': 'KILOG 2015 software', 'target': 'KISTOCK', 'type': 'MADE_BY'}, {'source': 'KILOG 2015 software', 'target': 'KT-20', 'type': 'USES_SOFTWARE'}, {'source': 'KT-20', 'target': 'KT-20', 'type': 'COMPATIBLE_WITH'}, {'source': 'KT-20', 'target': 'CK-50', 'type': 'HAS_ACCURACY'}, {'source': 'KT-20', 'target': 'I-KIC1', 'type': 'USES_SENSOR'}, {'source': 'KT-20', 'target': 'CK-50', 'type': 'USES_ACCESSORY'}, {'source': 'KT-20', 'target': 'I-KIC1', 'type': 'USES_SENSOR'}, {'source': 'KT-20', 'target': 'CK-50', 'type': 'HAS_ACCURACY'}, {'source': 'KT-20', 'target': 'I-KIC1', 'type': 'COMPATIBLE_WITH'}]}
+
+================================================================================
+FAILURE IN CHUNK 6 (./data\DS_KT50-KH50_EN_20-03-2025.pdf)
+Content:
+Configuration and data viewing 
+software freely downloadable
+KT 50 - KH 50
+KISTOCK Data logger
+For HVAC - Temperature, Humidity
+• Configuration and data processing 
+software available as option
+• 16,000 measurement points
+• Measure up to 2 parameters
+• 2 configurable setpoint alarms
+• 1 line LCD display
+• Fast data download (1,000 values/second)
+• IP65 (KT 50) and IP20 (KH 50) housing
+DATA SHEET
+KT 50 KH 50
+Units displayed °C, °F °C, °F , %RH
+Resolution 0.1 °C, 0.1 °F 0.1 °C, 0.1 °F , 0.1 %RH
+External inputs Micro-USB connector
+Internal sensor Temperature Humidity, temperature
+Setpoints alarm 2 setpoint alarms on each channel
+Frequency of measurement From 1 minute to 24 hours
+Operating temperature(1) From -40 to +70 °C
+-40 to +158 °F
+From -20 to +70 °C
+-4 to +158 °F
+Storage temperature From -20 to +50 °C / -4 to +122 °F
+Battery life 500 days(2) 365 days(2)
+Standards
+2014/30/EU EMC; 2014/35/EU Low Voltage;
+2011/65/EU RoHS II; 2012/19/EU WEEE;  
+FCC part 15; UL 61010
+General features
+Magnetic 
+mounting
+
+Dictionary:
+{'nodes': [{'id': 'KT 50', 'type': 'DATALOGGER', 'properties': {'model': 'KT 50'}}, {'id': 'KH 50', 'type': 'DATALOGGER', 'properties': {'model': 'KH 50'}}, {'id': 'Temperature', 'type': 'SENSOR', 'properties': {'name': 'temperature'}}, {'id': 'Humidity', 'type': 'SENSOR', 'properties': {'name': 'humidity'}}, {'id': 'Accuracy °C', 'type': 'SPECIFICATION', 'properties': {'name': 'Accuracy', 'value': '0.1 ', 'unit': '°C'}}, {'id': 'Accuracy °F', 'type': 'SPECIFICATION', 'properties': {'name': 'Accuracy', 'value': '0.1 ', 'unit': '°F'}}, {'id': 'Resolution °C', 'type': 'SPECIFICATION', 'properties': {'name': 'Resolution', 'value': '0.1 ', 'unit': '°C'}}, {'id': 'Resolution °F', 'type': 'SPECIFICATION', 'properties': {'name': 'Resolution', 'value': '0.1 ', 'unit': '°F'}}, {'id': 'Alarm 1', 'type': 'FUNCTION', 'properties': {'name': 'Setpoint alarm'}}, {'id': 'Alarm 2', 'type': 'FUNCTION', 'properties': {'name': 'Setpoint alarm'}}, {'id': 'Measurement Frequency', 'type': 'SPECIFICATION', 'properties': {'name': 'Frequency', 'value': '1 minute to 24 hours'}}, {'id': 'Display', 'type': 'ACCESSORY', 'properties': {'name': '1 line LCD display'}}, {'id': 'EMC Standards', 'type': 'STANDARD', 'properties': {'name': 'EMC Standards'}}, {'id': 'Low Voltage Standards', 'type': 'STANDARD', 'properties': {'name': 'Low Voltage Standards'}}, {'id': 'RoHS II Standards', 'type': 'STANDARD', 'properties': {'name': 'RoHS II Standards'}}, {'id': 'WEEE Standards', 'type': 'STANDARD', 'properties': {'name': 'WEEE Standards'}}, {'id': 'FCC Standards', 'type': 'STANDARD', 'properties': {'name': 'FCC Standards'}}, {'id': 'UL Standards', 'type': 'STANDARD', 'properties': {'name': 'UL Standards'}}], 'relationships': [{'source': 'KT 50', 'target': 'Temperature', 'type': 'USES_SENSOR'}, {'source': 'KT 50', 'target': 'Humidity', 'type': 'USES_SENSOR'}, {'source': 'KT 50', 'target': 'Accuracy °C', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 50', 'target': 'Accuracy °F', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 50', 'target': 'Resolution °C', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 50', 'target': 'Resolution °F', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 50', 'target': 'Display', 'type': 'INCLUDES'}, {'source': 'KT 50', 'target': 'Measurement Frequency', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 50', 'target': 'Alarm 1', 'type': 'USES_FUNCTION'}, {'source': 'KT 50', 'target': 'Alarm 2', 'type': 'USES_FUNCTION'}, {'source': 'KT 50', 'target': 'EMC Standards', 'type': 'COMPLIES_WITH'}, {'source': 'KT 50', 'target': 'Low Voltage Standards', 'type': 'COMPLIES_WITH'}, {'source': 'KT 50', 'target': 'RoHS II Standards', 'type': 'COMPLIES_WITH'}, {'source': 'KT 50', 'target': 'WEEE Standards', 'type': 'COMPLIES_WITH'}, {'source': 'KT 50', 'target': 'FCC Standards', 'type': 'COMPLIES_WITH'}, {'source': 'KT 50', 'target': 'UL Standards', 'type': 'COMPLIES_WITH'}]}
+
+================================================================================
+FAILURE IN CHUNK 7 (./data\DS_KT50-KH50_EN_20-03-2025.pdf)
+Content:
+General features
+Magnetic 
+mounting
+(1) The screen can be hard to read, and its display speed often slows down at temperatures lower than 0 °C / 32 °F. This has no effect on the accuracy of measurements.
+(2) Non-contractual value. Based on 1 measurement each 15 minutes at 25 °C / 77 °F. A correct operation of the device and the storage conditions must be respected.
+°C
+°F
+Housing
+Dimensions 61.3 x 40 x 21.9 mm / 2 13/32’’ x 1 9/16’’ x 7/8’’
+Weight 40 g / 1.42 oz
+Display 1 line LCD screen
+Screen dimensions: 26.5 x 22.5 mm / 1 3/64‘‘ x 57/64’’
+Control 1 OK key
+Material Compatible with food industry environment
+ABS housing. Caps made of Elastomer
+Protection rating IP65: KT 50. IP20: KH 50
+PC communication 1 micro USB input
+Battery power supply 2 x CR2032 (lithium 3 V)
+Environmental 
+conditions of use
+Hygrometry: in non-condensing condition
+Maximum altitude: 2000 m / 2188 yd
+Air and neutral gases
+KT 50  Internal sensor Temperature
+Type of sensor NTC
+Measuring range From -40 to +70 °C / -40 to +158 °F
+
+Dictionary:
+{'nodes': [{'id': 'KT 50', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'NTC Temperature', 'type': 'SENSOR', 'properties': {}}, {'id': 'Temperature Range', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'Accuracy', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'ABS housing', 'type': 'MATERIAL', 'properties': {}}, {'id': 'Elastomer', 'type': 'MATERIAL', 'properties': {}}, {'id': 'CR2032', 'type': 'ACCESSORY', 'properties': {}}, {'id': 'IP65', 'type': 'STANDARD', 'properties': {}}, {'id': 'IP20', 'type': 'STANDARD', 'properties': {}}], 'relationships': [{'source': 'KT 50', 'target': 'NTC Temperature', 'type': 'USES_SENSOR'}, {'source': 'KT 50', 'target': 'Temperature Range', 'type': 'MEASURES'}, {'source': 'KT 50', 'target': 'Accuracy', 'type': 'HAS_SPECIFICATION'}, {'source': 'KT 50', 'target': 'ABS housing', 'type': 'MADE_BY'}, {'source': 'KT 50', 'target': 'Elastomer', 'type': 'HAS_ACCURACY'}, {'source': 'KT 50', 'target': 'CR2032', 'type': 'USES_SOFTWARE'}, {'source': 'KT 50', 'target': 'IP65', 'type': 'COMPLIES_WITH'}, {'source': 'KT 50', 'target': 'IP20', 'type': 'COMPLIES_WITH'}]}
+
+================================================================================
+FAILURE IN CHUNK 8 (./data\DS_KT50-KH50_EN_20-03-2025.pdf)
+Content:
+Accuracy* ±0.4 °C from -20 to 70 °C ±0.8°C below -20 °C
+±0.8 °F from -4 to 158 °F ±1.5 °F below -4 °F
+Technical specifications
+* All accuracies indicated in this document were stated in laboratory conditions and can be guaranteed for 
+measurements carried out in the same conditions, or carried out with calibration compensation.
+** Factory calibration uncertainty: ±0.88 %RH. Temperature dependence: ±0.04 x (T-20) %HR if T<15 °C or T> 
+25 °C / ±0.04 x [((T°F - 32) x 5/9) -20] %RH (if T<59°F or T>77°F).
+KH 50 Thermo-hygrometer Hygrometry Temperature
+Type of sensor Capacitive NTC
+Measuring range From 0 to 100% RH From -20 to +70 °C
+-4 to 158 °F
+Accuracy*
+±2.5 %RH (from +15 
+to +25°C / +59 to 
++77 °F from 5 to 95 
+%RH)**
+±0.4 °C from 0 to +50 °C
+±0.8 °F from +32 to +122 °F
+±0.8 °C below 0 °C or 
+above +50 °C
+±1.5 °F below 32 °F or 
+above 122 °F
+EN 12830
+KT 50
+
+Dictionary:
+{'nodes': [{'id': 'KT 50', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'KT 220-0', 'type': 'DATALOGGER', 'properties': {}}, {'id': 'Accuracy', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'Accuracy 1', 'type': 'SPECIFICATION', 'properties': {}}, {'id': 'EN 12830', 'type': 'STANDARD', 'properties': {}}, {'id': 'Capacitive NTC', 'type': 'SENSOR', 'properties': {}}, {'id': 'Hygrometry', 'type': 'FUNCTION', 'properties': {}}, {'id': 'Temperature', 'type': 'FUNCTION', 'properties': {}}, {'id': 'Humidity', 'type': 'FUNCTION', 'properties': {}}, {'id': 'NTC Temperature', 'type': 'SENSOR', 'properties': {}}], 'relationships': [{'source': 'KT 50', 'target': 'NTC Temperature', 'type': 'USES_SENSOR'}, {'source': 'KT 50', 'target': 'Hygrometry', 'type': 'SUPPORTS_FUNCTION'}, {'source': 'KT 50', 'target': 'Temperature', 'type': 'SUPPORTS_FUNCTION'}, {'source': 'KT 50', 'target': 'Accuracy', 'type': 'MEASURES'}, {'source': 'KT 50', 'target': 'Accuracy 1', 'type': 'COMPLIES_WITH'}, {'source': 'KT 50', 'target': 'EN 12830', 'type': 'COMPLIES_WITH'}, {'source': 'KT 50', 'target': 'KT 220-0', 'type': 'COMPATIBLE_WITH'}]}
+

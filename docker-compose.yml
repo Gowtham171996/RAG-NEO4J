@@ -1,0 +1,89 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+
+  # 1. Neo4j Graph Database Service
+  neo4j:
+    image: neo4j:5.19-community
+    hostname: neo4j
+    container_name: neo4j
+    ports:
+      - "7474:7474" # Browser interface (optional)
+      - "7687:7687" # Bolt protocol (required by the Python driver)
+    volumes:
+      # Persistent storage for the database data
+      - ./neo4j_data:/data
+    environment:
+      # The password must match the one in your .env file
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "yes"
+      # Recommended memory tuning for RAG workloads
+      NEO4J_server.memory.heap.max_size: "1G"
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p $$NEO4J_PASSWORD 'RETURN 1'"]
+      interval: 300s
+      timeout: 10s
+      retries: 5
+
+  # 2. Ollama Local Embedding Service
+  # Uses the nomic-embed-text model as specified in the technical document.
+  ollama:
+    # This image provides the LLM/Embedding endpoints
+    image: ollama/ollama:latest
+    container_name: ollama
+    # Expose the Ollama API on the host machine's port 11434
+    ports:
+      - "11434:11434"
+    # Crucial: This setting makes Ollama's API accessible inside the Docker network.
+    environment:
+      OLLAMA_HOST: 0.0.0.0
+    # UPDATED: Using specific bind mounts and configuration for Ollama
+    volumes:
+      # This maps a local directory for persistent models
+      - ./ollama/ollama:/root/.ollama
+      # This maps your local entrypoint script into the container.
+      - ./entrypoint.sh:/entrypoint.sh
+    # Allocate a pseudo-TTY, often useful for entrypoint script execution
+    tty: true
+    # Ensures the service always attempts to restart
+    restart: always
+    # Execute the custom entrypoint script
+    entrypoint: ["/usr/bin/bash", "/entrypoint.sh"]
+    deploy:
+        resources:
+          reservations:
+            devices:
+              - driver: nvidia
+                count: all # Use all available GPUs
+                capabilities: [gpu] 
+                
+                     
+  # 3. RAG Application Builder
+  
+  #rag-builder:
+  #  # Build from the Dockerfile in the current directory
+  #  build: .
+  #  hostname: rag-builder
+  #  container_name: rag-builder
+  #  # Mount the local code and data folders
+  #  volumes:
+  #    - .:/app
+  #    - ./data:/app/data
+  #  # Use the .env file for configuration (API keys, etc.)
+  #  env_file:
+  #    - .env
+  #  # Map the service hostnames to the environment variables expected by kg_builder.py
+  #  environment:
+  #    NEO4J_URI: "bolt://neo4j:7687"
+  #    OLLAMA_BASE_URL: "http://ollama:11434"
+  #  # Wait for the Neo4j and Ollama to be healthy before starting
+  #  depends_on:
+  #    neo4j:
+  #      condition: service_healthy
+  #    ollama:
+  #      condition: service_healthy
+  #  # Command to run your Python script
+  #  command: "python kg_builder.py"
