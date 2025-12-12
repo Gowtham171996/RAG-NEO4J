@@ -1,16 +1,18 @@
 
 
+import os
 from pathlib import Path
 import instructor
 from langchain_core.documents import Document
 from langchain_community.graphs.graph_document import GraphDocument, Node, Relationship
 
-from prompt import SYSTEM_PROMPT
+
+#from prompt import SYSTEM_PROMPT
 from tqdm import tqdm
 from pydantic import BaseModel, Field
 from typing import List
 
-from prompt import prompt
+#from prompt import customprompt
 
 # --- 1. Define the Node Schema ---
 class Node(BaseModel):
@@ -37,6 +39,8 @@ class KnowledgeGraph(BaseModel):
 # 1. Patch the LLM to enable the robust structured output via instructor
 
 
+
+'''
 # 2. Define the new prompt (No longer needs the escaped JSON example!)
 # The Pydantic schema now handles the format, so the prompt is purely instructional.
 def extract_and_store_knowledge_graph(llm_kg,langfuse_handler,chunks: list[Document], neo4j_graph):
@@ -76,36 +80,28 @@ def extract_and_store_knowledge_graph(llm_kg,langfuse_handler,chunks: list[Docum
                 max_retries=3 
             )
 
-            # Convert the entire Pydantic object to a standard Python dictionary
             kg_data_dict = kg_data.model_dump()
             
-            # 1. Convert LLM Nodes to LangChain Nodes (LC_Nodes) and create a lookup map
+            # 1. Convert LLM Nodes to LangChain Nodes (LC_Nodes)
             lc_nodes = [
                 # Use the imported LangChain Node class
                 Node(**n)
                 for n in kg_data_dict['nodes']
             ]
-            # CRITICAL: Create map to link IDs to actual Node objects
-            node_map = {n.id: n for n in lc_nodes} 
             
             # 2. Convert LLM Relationships to LangChain Relationships (LC_Relationships)
             lc_relationships = []
             for r in kg_data_dict['relationships']:
-                # CRITICAL FIX: Retrieve the full Node object from the map
-                source_node = node_map.get(r['source']) 
-                target_node = node_map.get(r['target']) 
-                
-                if source_node and target_node:
-                    lc_relationships.append(
-                        Relationship(
-                            source=source_node, # <--- PASS THE NODE OBJECT
-                            target=target_node, # <--- PASS THE NODE OBJECT
-                            type=r['type'], 
-                            properties=r.get('properties', {}) 
-                        )
+                # CRITICAL FIX: Pass the string IDs directly from the LLM output.
+                # This fixes the recurring "Input should be a valid string [input_value=Node(...)]" error.
+                lc_relationships.append(
+                    Relationship(
+                        source=r['source'],  # <-- PASS THE STRING ID
+                        target=r['target'],  # <-- PASS THE STRING ID
+                        type=r['type'], 
+                        properties=r.get('properties', {}) 
                     )
-                else:
-                    print(f"Warning: LLM output referenced missing node ID in relationship: {r}")
+                )
 
             # 3. Create the GraphDocument
             graph_document = GraphDocument(
@@ -142,3 +138,5 @@ def extract_and_store_knowledge_graph(llm_kg,langfuse_handler,chunks: list[Docum
     print("✅ Knowledge Graph persistence complete.")
 
     return all_graph_documents
+
+'''

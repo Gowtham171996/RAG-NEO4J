@@ -21,7 +21,7 @@ services:
       # Recommended memory tuning for RAG workloads
       NEO4J_server.memory.heap.max_size: "1G"
       NEO4J_PLUGINS: '["apoc"]'
-      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
     healthcheck:
       test: ["CMD-SHELL", "cypher-shell -u neo4j -p $$NEO4J_PASSWORD 'RETURN 1'"]
       interval: 300s

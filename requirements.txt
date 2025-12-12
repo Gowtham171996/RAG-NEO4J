@@ -14,8 +14,9 @@ langchain-classic
 # Graph Database
 neo4j
 
-# File Loading (unstructured is mentioned in the search results)
-unstructured[all-docs]
+# File Loading 
+unstructured
+hf_xet
 pypdf
 instructor 
 pydantic
