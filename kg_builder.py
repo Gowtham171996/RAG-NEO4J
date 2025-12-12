@@ -3,24 +3,19 @@ from dotenv import load_dotenv
 
 # --- Recommended LangChain Imports (Cleaned) ---
 # Core models and types
-from langchain_core.documents import Document
-from langchain_core.prompts import ChatPromptTemplate
 
 # Dedicated Neo4j Package (The modern standard)
-from langchain_neo4j import GraphCypherQAChain, Neo4jGraph
-from langchain_neo4j import Neo4jVector
+from langchain_neo4j import Neo4jGraph
 
 # Ollama-specific classes
 from langchain_ollama import ChatOllama
-from langchain_ollama import OllamaEmbeddings
 
 # --- Other necessary imports ---
 from langfuse import Langfuse
 from langfuse.langchain import CallbackHandler
 
 #from inference import setup_rag_retrieval
-from ingest import cleanse_knowledge_graph_by_similarity, ingest_knowledge_graph, ingest_vector_index,ollama_embedder, load_and_chunk_documents
-from openai import OpenAI
+from ingest import cleanse_knowledge_graph_by_similarity, ingest_knowledge_graph, ingest_vector_index,load_and_chunk_documents
 
 
 # --- Configuration and Initialization ---
@@ -53,12 +48,13 @@ except Exception as e:
 #)
 
 llm_kg = ChatOllama(
-    model="gemma3:4b-it-qat",  
+    model="gemma3:1b-it-qat",  
     #model="qwen3:4b",
     base_url="http://localhost:11434",
     request_timeout=100,
     callbacks=[langfuse_handler],
     temperature=0,
+    num_thread = 4,
     #format="json"
 )
 

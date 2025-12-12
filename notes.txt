@@ -1,3 +1,30 @@
+    #structured_llm = llm_kg.with_structured_output(
+        #schema=KnowledgeGraph,
+        #include_raw=True
+        #schema=GraphDocument,
+        #method="json_schema",
+        #max_retries=2
+    #)
+
+    @chain
+    def convert_and_retry(chunk: list):
+        # This is the base operation: LLMGraphTransformer.convert_to_graph_documents
+        return llm_transformer.convert_to_graph_documents(chunk)
+
+    TIMEOUT_SECONDS = 180 # 3 minutes
+
+    # 2. Apply the retries (fallbacks) to the timeout-limited runnable.
+    # The fallbacks will attempt to call the 'timeout_converter' up to 3 times.
+    final_converter = convert_and_retry.with_fallbacks(
+        fallbacks=[convert_and_retry, convert_and_retry]
+    )
+    
+    config = RunnableConfig(
+        timeout=TIMEOUT_SECONDS,
+        # You can add other configurations here like callbacks or tags if needed
+    )
+
+
 # --- Your Knowledge Graph System Instruction ---
 # This is the string you want to log.
 BUILD_GRAPH_PROMPT = """

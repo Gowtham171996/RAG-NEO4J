@@ -11,8 +11,8 @@ sleep 5
 echo "🔴 Retrieve embeddinggemma model..."
 ollama pull embeddinggemma:300m
 
-echo "🔴 Retrieve gemma3:4b-it-qat model..."
-ollama pull gemma3:4b-it-qat
+echo "🔴 Retrieve gemma3:1b-it-qat model..."
+ollama pull gemma3:1b-it-qat
 
 echo "🟢 Done!"
 

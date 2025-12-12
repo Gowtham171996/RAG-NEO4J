@@ -21,12 +21,10 @@ services:
       # Recommended memory tuning for RAG workloads
       NEO4J_server.memory.heap.max_size: "1G"
       NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_apoc_export_file_enabled: "true"
+      #NEO4J_dbms_security_procedures_allowlist: 'apoc.refactor.mergeNodes,apoc.text.jaroWinklerSimilarity'
+      NEO4J_dbms_security_procedures_allowlist: "apoc.refactor.mergeNodes,apoc.text.jaroWinklerSimilarity,apoc.meta.data,apoc.cypher.*"
       NEO4J_dbms_security_procedures_unrestricted: "apoc.*,gds.*"
-    healthcheck:
-      test: ["CMD-SHELL", "cypher-shell -u neo4j -p $$NEO4J_PASSWORD 'RETURN 1'"]
-      interval: 300s
-      timeout: 10s
-      retries: 5
 
   # 2. Ollama Local Embedding Service
   # Uses the nomic-embed-text model as specified in the technical document.

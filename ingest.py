@@ -10,13 +10,10 @@ from langchain_neo4j import Neo4jGraph, Neo4jVector
 from langchain_experimental.graph_transformers import LLMGraphTransformer
 from langchain_classic.indexes import SQLRecordManager
 from langchain_classic.indexes import index as index_documents
-from pydantic import BaseModel
 from tqdm import tqdm
-from langchain_community.graphs.graph_document import GraphDocument
-from jsoninstructor import KnowledgeGraph
 from prompt import ALLOWED_NODES, ALLOWED_RELATIONS, customprompt # Assuming customprompt is correctly defined
-from unstructured.chunking.title import chunk_by_title
-from unstructured.partition.auto import partition
+#from unstructured.chunking.title import chunk_by_title
+#from unstructured.partition.auto import partition
 
 # Initialize Ollama Embeddings (Keep this outside the functions)
 ollama_embedder = OllamaEmbeddings(
@@ -24,21 +21,11 @@ ollama_embedder = OllamaEmbeddings(
     base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
 )
 
-namespace = "neo4j_document_embeddings"
-record_manager = SQLRecordManager(
-    namespace, 
-    db_url="sqlite:///record_manager_cache.sqlite" 
-)
-record_manager.create_schema()
-
-
-
-
 #class GraphDocumentSchema(BaseModel):
 #    # This class should mirror the GraphDocument schema for the LLM output
 #    nodes: list
 #    relationships: list
-
+'''
 def chunk_semantically(file_path: str, chunk_size: int = 2048):
     elements = partition(filename=file_path, strategy='hi_res')
     
@@ -59,7 +46,7 @@ def chunk_semantically(file_path: str, chunk_size: int = 2048):
     ]
     
     return final_chunks
-
+'''
 
 def load_and_chunk_documents(data_dir: str = "./data") -> list[Document]:
     """Loads and splits documents from a directory."""
@@ -90,15 +77,7 @@ def ingest_knowledge_graph(llm_kg:ChatOllama, chunks: list[Document], neo4j_grap
     Extracts KG using LLMGraphTransformer and stores ALL results in ONE batch.
     """
     print("Starting Knowledge Graph extraction using LLMGraphTransformer...")
-    
-    #structured_llm = llm_kg.with_structured_output(
-        #schema=KnowledgeGraph,
-        #include_raw=True
-        #schema=GraphDocument,
-        #method="json_schema",
-        #max_retries=2
-    #)
-    
+
     # 1. Initialize the official transformer tool
     llm_transformer = LLMGraphTransformer(
         #llm=structured_llm, 
@@ -106,8 +85,8 @@ def ingest_knowledge_graph(llm_kg:ChatOllama, chunks: list[Document], neo4j_grap
         prompt=customprompt, 
         allowed_nodes=ALLOWED_NODES,        # Required to build the dynamic Pydantic schema
         allowed_relationships= ALLOWED_RELATIONS, # Required to build the dynamic Pydantic schema
-        #node_properties=True, 
-        #relationship_properties=False,
+        node_properties=False, 
+        relationship_properties=False,
         #ignore_tool_usage=True
         )
     
@@ -123,6 +102,7 @@ def ingest_knowledge_graph(llm_kg:ChatOllama, chunks: list[Document], neo4j_grap
         try:
             # convert_to_graph_documents takes a list of Documents and returns a list of GraphDocuments
             graph_documents = llm_transformer.convert_to_graph_documents([chunk])
+            #graph_documents = final_converter.invoke([chunk], config=config)
             all_graph_documents.extend(graph_documents)
 
             if graph_documents:
@@ -155,8 +135,14 @@ def ingest_vector_index(chunks: list[Document], neo4j_graph: Neo4jGraph, ollama_
     """
     Creates and populates the Neo4j Vector Index (separate from KG ingestion).
     """
+
     print("Setting up Vector Index in Neo4j...")
-    
+    namespace = "neo4j_document_embeddings"
+    record_manager = SQLRecordManager(
+        namespace, 
+        db_url="sqlite:///record_manager_cache.sqlite" 
+    )
+    record_manager.create_schema()
 
     # Initialize the Neo4jVector store object
     neo4j_vector_store = Neo4jVector(
@@ -180,7 +166,7 @@ def ingest_vector_index(chunks: list[Document], neo4j_graph: Neo4jGraph, ollama_
         docs_source = chunks,  
         record_manager = record_manager, 
         vector_store= neo4j_vector_store,
-        cleanup=None, 
+        cleanup=[], 
         source_id_key="source" ,
         key_encoder = "sha256"
     )
